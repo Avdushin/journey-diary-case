@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: journey-diary-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: journey_diary
+      POSTGRES_USER: journey_user
+      POSTGRES_PASSWORD: journey_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U journey_user -d journey_diary"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

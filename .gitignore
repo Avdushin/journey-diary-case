@@ -1,0 +1,21 @@
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Go
+/backend/bin/
+/backend/.env
+*.test
+coverage.out
+
+# Node
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env
+
+# Docker/PostgreSQL
+/postgres-data/
+
+# Logs
+*.log
